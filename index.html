@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+
+
+<html lang="en">
+
+	<head>
+		<meta charset="UTF-8">
+
+			<!-- Makes the website look good on phones -->
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+				<title>My Love Letter ❤️</title>
+
+				<style>
+
+					/* =========================
+					GENERAL PAGE
+					========================== */
+
+					body {
+					margin: 0;
+					min-height: 100vh;
+
+					display: flex;
+					justify-content: center;
+					align-items: center;
+
+					font-family: Arial, sans-serif;
+
+					background: linear-gradient(
+					135deg,
+					#ffb6c1,
+					#ffd6e0
+					);
+
+					overflow: hidden;
+					}
+
+
+					/* =========================
+					LOVE LETTER CARD
+					========================== */
+
+					.letter {
+					width: 350px;
+					padding: 35px;
+
+					background: whites
+
+					border-radius: 20px;
+
+					text-align: center;
+
+					box-shadow:
+					0 10px 30px rgba(0, 0, 0, 0.15);
+
+					animation: appear 1s ease;
+					}
+
+
+					/* =========================
+					HEART
+					========================== */
+
+					.heart {
+					font-size: 60px;
+
+					animation: heartbeat 1.2s infinite;
+					}
+
+
+					/* =========================
+					TITLE
+					========================== */
+
+					h1 {
+					color: #ff5c7a;
+
+					margin-bottom: 20px;
+					}
+
+
+					/* =========================
+					LETTER TEXT
+					========================== */
+
+					p {
+					color: #555;
+
+					font-size: 16px;
+
+					line-height: 1.7;
+					}
+
+
+					/* =========================
+					BUTTON
+					========================== */
+
+					button {
+					margin-top: 15px;
+
+					padding: 12px 25px;
+
+					border: none;
+
+					border-radius: 25px;
+
+					background: #ff5c7a;
+
+					color: white;
+
+					font-size: 14px;
+
+					cursor: pointer;
+
+					transition: 0.3s;
+					}
+
+
+					button:hover {
+					background: #ff3f63;
+
+					transform: scale(1.08);
+					}
+
+
+					/* =========================
+					HIDDEN MESSAGE
+					========================== */
+
+					#message {
+					display: none;
+
+					margin-top: 25px;
+
+					color: #ff5c7a;
+
+					font-size: 18px;
+
+					font-weight: bold;
+
+					animation: messageAppear 0.8s ease;
+					}
+
+
+					/* =========================
+					FLOATING HEARTS
+					========================== */
+
+					.floating-heart {
+					position: fixed;
+
+					bottom: -50px;
+
+					font-size: 25px;
+
+					pointer-events: none;
+
+					animation: floatUp 5s linear forwards;
+					}
+
+
+					/* =========================
+					ANIMATIONS
+					========================== */
+
+					@keyframes heartbeat {
+
+					0% {
+					transform: scale(1);
+					}
+
+					50% {
+					transform: scale(1.2);
+					}
+
+					100% {
+					transform: scale(1);
+					}
+
+					}
+
+
+					@keyframes appear {
+
+					from {
+					opacity: 0;
+
+					transform: translateY(30px);
+					}
+
+					to {
+					opacity: 1;
+
+					transform: translateY(0);
+					}
+
+					}
+
+
+					@keyframes messageAppear {
+
+					from {
+					opacity: 0;
+
+					transform: scale(0.5);
+					}
+
+					to {
+					opacity: 1;
+
+					transform: scale(1);
+					}
+
+					}
+
+
+					@keyframes floatUp {
+
+					0% {
+					transform:
+					translateY(0)
+					rotate(0deg);
+
+					opacity: 1;
+					}
+
+					100% {
+					transform:
+					translateY(-110vh)
+					rotate(360deg);
+
+					opacity: 0;
+					}
+
+					}
+
+
+					/* =========================
+					PHONE SCREEN
+					========================== */
+
+					@media (max-width: 500px) {
+
+					.letter {
+					width: 75%;
+
+					padding: 25px;
+					}
+
+					h1 {
+					font-size: 27px;
+					}
+
+					p {
+					font-size: 15px;
+					}
+
+					}
+
+				</style>
+
+			</head>
+
+
+	<body>
+
+
+		<!-- =========================
+         LOVE LETTER
+    ========================== -->
+
+		<div class="letter">
+
+			<div class="heart">
+				❤️
+			</div>
+
+
+			<h1>
+				Letter For You
+			</h1>
+
+
+			<p>
+				Dear Cutiepie,
+			</p>
+
+
+			<p>
+				I just want you to know that
+				you are so cute in every way miss.
+			</p>
+
+
+			<p>
+				When i first saw you in ESSU my first instinct 
+				told me to first move with a flirthy lines
+				in short "riz" HAHAHA so that i can grab your 
+				attention, but i'm shock to your response i thought 
+				i offended you, my only reason why i did that is to
+				get to know you that's all i wanted po.
+			</p>
+
+
+			<p>
+				I know i really fucked up your first impression
+				on me, sorry kun it grammar dri asya i'm not
+				good in words kasi HAHAHA.
+			</p>
+
+
+			<button onclick="showMessage()">
+				Click Me 💕
+			</button>
+
+
+			<!-- Hidden message -->
+
+			<div id="message">
+
+				Your Admirer Sean ❤️🥰
+
+				<br>
+					<br>
+
+            I hope you can succeed in your 
+			        acads miss!!
+
+        
+			</div>
+
+		</div>
+
+
+
+		<!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+		<script>
+
+
+			/* =========================
+			SHOW SURPRISE MESSAGE
+			========================== */
+
+			function showMessage() {
+
+			// Find the hidden message
+			const message =
+			document.getElementById("message");
+
+
+			// Show the message
+			message.style.display = "block";
+
+
+			// Create floating hearts
+			createHearts();
+
+			}
+
+
+
+			/* =========================
+			CREATE FLOATING HEARTS
+			========================== */
+
+			function createHearts() {
+
+			// Create 20 hearts
+			for (let i = 0; i < 20; i++) {
+
+                // Create a new HTML element
+                const heart =
+                    document.createElement("div");
+
+
+                // Give it the floating-heart class
+                heart.classList.add("floating-heart");
+
+
+                // Put a heart inside
+                heart.innerHTML = "❤️";
+
+
+                // Random horizontal position
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+
+                // Random size
+                heart.style.fontSize =
+                    (15 + Math.random() * 25) + "px";
+
+
+                // Random animation speed
+                heart.style.animationDuration =
+                    (3 + Math.random() * 3) + "s";
+
+
+                // Add the heart to the webpage
+                document.body.appendChild(heart);
+
+
+                // Remove the heart after 6 seconds
+                setTimeout(function() {
+
+                    heart.remove();
+
+                }, 6000);
+
+            }
+
+        }
+
+		</script>
+
+	</body>
+
+</html>
